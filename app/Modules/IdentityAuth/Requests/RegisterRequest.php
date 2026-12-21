@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Modules\IdentityAuth\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class RegisterRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:150'],
+            'email' => ['nullable', 'email', 'max:191', 'unique:users,email', 'required_without:phone'],
+            'phone' => ['nullable', 'string', 'max:30', 'unique:users,phone', 'required_without:email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'preferred_locale' => ['sometimes', 'in:ar,en'],
+            'preferred_theme' => ['sometimes', 'in:light,dark'],
+            'issue_token' => ['sometimes', 'boolean'],
+        ];
+    }
+}
